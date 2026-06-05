@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neko.blog.mapper.ArticleTagMapper">
+    
+    <select id="getTagIdsByArticleId" resultType="java.lang.Long">
+        SELECT tag_id FROM article_tag WHERE article_id = #{articleId}
+    </select>
+    
+    <select id="getArticleIdsByTagId" resultType="java.lang.Long">
+        SELECT article_id FROM article_tag WHERE tag_id = #{tagId}
+    </select>
+    
+    <delete id="deleteByArticleId">
+        DELETE FROM article_tag WHERE article_id = #{articleId}
+    </delete>
+    
+</mapper>
+
